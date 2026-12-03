@@ -91,6 +91,7 @@ CronitorClient cronitorClient = new CronitorClient('yourApiKey', 'production');
             {
                 put("count", 100);
                 put("error_count", 5);
+                put("queue_depth", 12);
             }
         };
     // each event method supports an optional message param
@@ -98,6 +99,8 @@ CronitorClient cronitorClient = new CronitorClient('yourApiKey', 'production');
 
     cronitorClient.fail("nightly-data-export", e.printStackTrace(), metrics);
 ```
+
+The `metrics` map accepts any metric name and value.
 
 ## Development
 
